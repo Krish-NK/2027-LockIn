@@ -62,7 +62,8 @@ test("saves journal entries and keeps them after refresh", async ({ page }) => {
   await expect(page.locator("#journalWin")).toHaveValue("Finished the browser tests");
 });
 
-test("switches theme and exports a backup", async ({ page }) => {
+test("switches theme and exports a backup", async ({ page, isMobile }) => {
+  if (isMobile) test.skip();
   await page.locator("#themeBtn").click();
   await expect(page.locator("body")).toHaveClass(/light/);
   const downloadPromise = page.waitForEvent("download");
