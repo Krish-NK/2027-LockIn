@@ -23,7 +23,7 @@ function selectField(label,name,options){return '<div class="field"><label for="
 function openDialog(kind){const cfg={
 task:{title:"New task",fields:field("TASK NAME","title")+field("DUE DATE","date","date",today())+selectField("PRIORITY","priority",["Medium","High","Low"])+selectField("CATEGORY","category",["Personal","Work","Learning","Health","Finance","Other"])},
 habit:{title:"New habit",fields:field("HABIT NAME","name")+field("ICON / EMOJI","emoji","text","✦")+field("SHORT NOTE","note","text","A little progress every day.", "required")},
-goal:{title:"New goal",fields:field("GOAL","title")+field("DESCRIPTION","description")+field("ICON / EMOJI","emoji","text","🎯")}
+goal:{title:"New goal",fields:field("GOAL","title")+field("DESCRIPTION","description").replace(" required","")+field("ICON / EMOJI","emoji","text","🎯")}
 }[kind];$("#dialogTitle").textContent=cfg.title;$("#dialogFields").innerHTML=cfg.fields;$("#dialog").dataset.kind=kind;$("#dialog").showModal()}
 function closeDialog(){$("#dialog").close()}
 $("#itemForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.currentTarget),v=Object.fromEntries(f.entries()),kind=$("#dialog").dataset.kind;if(kind==="task")data.tasks.push({id:id(),title:v.title.trim(),date:v.date,priority:v.priority.toLowerCase(),category:v.category,done:false});if(kind==="habit")data.habits.push({id:id(),name:v.name.trim(),emoji:v.emoji||"✦",note:v.note||"",logs:[]});if(kind==="goal")data.goals.push({id:id(),title:v.title.trim(),description:v.description,emoji:v.emoji||"🎯",progress:0});closeDialog();persist("Saved. Keep going.")});
