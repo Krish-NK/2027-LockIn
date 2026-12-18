@@ -25,6 +25,18 @@ python3 -m http.server 8000
 ```
 Then open http://localhost:8000.
 
+## Automated checks
+
+Run the browser test suite locally with Node.js installed:
+
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+GitHub Actions runs a JavaScript syntax check and the Chromium browser tests whenever code is pushed to `main` or a pull request targets `main`. Open the **Actions** tab to see the results.
+
 ## Deploy
 This is a static website. Enable **GitHub Pages** in repository Settings → Pages → Deploy from a branch → `main` → `/ (root)`. Your site will be published at the GitHub Pages URL shown in settings.
 
